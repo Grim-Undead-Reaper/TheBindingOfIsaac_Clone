@@ -22,6 +22,8 @@ isaac_y = 100
 x_sprite = 0
 y_sprite = 0
 
+isaac_speed = 8
+
 clock = pygame.time.Clock()
 
 while run:
@@ -39,6 +41,38 @@ while run:
             run = False
             pygame.quit()
             sys.exit()
+
+        if keys[pygame.K_w]:
+            isaac_y -= isaac_speed
+            y_sprite = 3
+            if x_sprite >= 2: 
+                x_sprite = 0
+            else: 
+                x_sprite += 0.3
+
+        if keys[pygame.K_a]:
+            isaac_x -= isaac_speed
+            y_sprite = 1
+            if x_sprite >= 2: 
+                x_sprite = 0
+            else: 
+                x_sprite += 0.3
+            
+        if keys[pygame.K_s]:
+            isaac_y += isaac_speed
+            y_sprite = 0
+            if x_sprite >= 2: 
+                x_sprite = 0
+            else: 
+                x_sprite += 0.3
+
+        if keys[pygame.K_d]:
+            isaac_x += isaac_speed
+            y_sprite = 2
+            if x_sprite >= 2: 
+                x_sprite = 0
+            else: 
+                x_sprite += 0.3
 
     window.blit(cellar_image, (0, 0))
     window.blit(isaac_frame, isaac_rect)
