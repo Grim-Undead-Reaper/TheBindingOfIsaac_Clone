@@ -36,8 +36,6 @@ while run:
 
     keys = pygame.key.get_pressed()
 
-    DisplayIsaacPosition(isaac_x, isaac_y)
-
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             run = False
@@ -105,6 +103,11 @@ while run:
                 x_sprite = 0
             else: 
                 x_sprite += 0.3
+
+        if keys[pygame.K_w] and keys[pygame.K_a] or keys[pygame.K_a] and keys[pygame.K_d] or keys[pygame.K_d] and keys[pygame.K_s] or keys[pygame.K_s] and keys[pygame.K_w]:
+            isaac_speed = 4
+        else:
+            isaac_speed = 8
 
     window.blit(cellar_image, (0, 0))
     window.blit(isaac_frame, isaac_rect)
