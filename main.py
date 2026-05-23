@@ -36,39 +36,71 @@ while run:
 
     keys = pygame.key.get_pressed()
 
+    DisplayIsaacPosition(isaac_x, isaac_y)
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             run = False
             pygame.quit()
             sys.exit()
+        
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            pos = pygame.mouse.get_pos()
+            print(f"x = {pos[0]}, y = {pos[1]}")
+            """
+            bottom: x = 192, y = 539;
+            top: x = 268, y = 107;
+            right: x = 897, y = 324;
+            """
 
         if keys[pygame.K_w]:
-            isaac_y -= isaac_speed
+            
             y_sprite = 3
+
+            if isaac_y > 84:
+                isaac_y -= isaac_speed
+            else:
+                isaac_y += 0
+
             if x_sprite >= 2: 
                 x_sprite = 0
             else: 
                 x_sprite += 0.3
 
         if keys[pygame.K_a]:
-            isaac_x -= isaac_speed
             y_sprite = 1
+
+            if isaac_x > 124:
+                isaac_x -= isaac_speed
+            else:
+                isaac_x += 0
+
             if x_sprite >= 2: 
                 x_sprite = 0
             else: 
                 x_sprite += 0.3
             
         if keys[pygame.K_s]:
-            isaac_y += isaac_speed
             y_sprite = 0
+
+            if isaac_y < 500:
+                isaac_y += isaac_speed
+            else:
+                isaac_y += 0
+
             if x_sprite >= 2: 
                 x_sprite = 0
             else: 
                 x_sprite += 0.3
 
         if keys[pygame.K_d]:
-            isaac_x += isaac_speed
             y_sprite = 2
+
+            if isaac_x < 884:
+                isaac_x += isaac_speed
+            else:
+                isaac_x += 0
+
             if x_sprite >= 2: 
                 x_sprite = 0
             else: 
